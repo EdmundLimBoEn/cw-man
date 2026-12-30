@@ -1,4 +1,4 @@
-import { clock, play, stop, unlock } from "./audio"
+import { playbackTime, play, stop, unlock } from "./audio"
 import type { Context } from "./context"
 import { ask, type Decoded, type Level, type Settings, type Training } from "./engine"
 import { mountKey } from "./input"
@@ -88,7 +88,7 @@ function mountPlayer(el: HTMLElement, text: string, settings: Settings, onPlay: 
   const seek = el.querySelector("input")!
   const button = el.querySelector<HTMLButtonElement>('[data-action="play"]')!
   const loop = el.querySelector<HTMLButtonElement>('[data-action="loop"]')!
-  let offset = 0, start = 0, frame = 0, plays = 0
+  let offset = 0, frame = 0, plays = 0
   let playing = false
   seek.max = String(duration)
 
@@ -119,18 +119,17 @@ function mountPlayer(el: HTMLElement, text: string, settings: Settings, onPlay: 
     playing = true
     button.innerHTML = icon("pause")
     button.ariaLabel = "Pause"
-    start = clock() - offset
     function tick() {
-      position(clock() - start)
+      position(playbackTime())
       frame = requestAnimationFrame(tick)
     }
-    tick()
     play(text, settings, seed, () => {
       if (!playing) return
       pause()
       position(duration)
       if (loop.ariaPressed === "true") begin()
     }, offset)
+    tick()
   }
 
   button.onclick = () => playing ? pause() : begin()
@@ -375,7 +374,8 @@ export function mount(root: HTMLElement, ctx: Context): () => void {
     const choice = mode === "send" ? (correct ? "✓ Correct" : "× Try again") :
       `${correct ? "" : `<span>× You chose ${escape(answer)}</span>`}<strong>✓ Correct: ${escape(round.target)} ${pattern(round.pattern)}</strong>`
     get(".tr-feedback").innerHTML = `${choice}${outcome ? `<strong>${outcome}</strong>` : ""}
-      <button data-action="next">${label}</button>`
+      <button data-action="next">${label}</button>
+      ${complete && levels[ctx.level].kind === "callsigns" ? '<button data-action="answer">Answer a CQ</button>' : ""}`
     if (typed || mode === "send") get(".tr-shortcuts").outerHTML = shortcuts()
   }
 
@@ -446,6 +446,7 @@ export function mount(root: HTMLElement, ctx: Context): () => void {
     switch (name) {
       case "hint": hint(); break
       case "next": next(); break
+      case "answer": ctx.settings.preset = "answer"; ctx.save(); ctx.navigate("qso"); break
       case "check": check(); break
       case "clear": key?.clear(); update(); button.blur(); break
       case "levels": case "stats": dialog(name === "levels"); break

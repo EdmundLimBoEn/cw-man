@@ -4,6 +4,11 @@ let ctx: AudioContext | undefined;
 let player: AudioBufferSourceNode | undefined;
 let worker: Worker | undefined;
 let generation = 0;
+let origin: number | undefined;
+let seekTime = 0;
+export function playbackTime() {
+  return origin === undefined ? seekTime : seekTime + clock() - origin;
+}
 let oscillator: OscillatorNode | undefined;
 let gain: GainNode | undefined;
 
@@ -40,6 +45,8 @@ export function play(
   stop();
   unlock();
   const id = generation;
+  origin = undefined;
+  seekTime = offset;
   const c = context();
   const rate = 24000;
   const request = { ...settings, op: "audio", text, rate, seed: seed >>> 0 };
@@ -64,7 +71,8 @@ export function play(
         onEnd();
       }
     };
-    source.start(c.currentTime, offset);
+    origin = c.currentTime;
+    source.start(origin, offset);
   }
   if (settings.air || text.length > 16) {
     worker = new Worker("/render.js", { type: "module" });

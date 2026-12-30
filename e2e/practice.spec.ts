@@ -94,7 +94,7 @@ test("locked digits, three hints, incorrect and correct answers, then a fresh ch
     .filter({ hasText: "Challenge" })
     .first()
     .getAttribute("value");
-  await page.locator("dialog select").selectOption(index!);
+  await page.locator("#screen dialog select").selectOption(index!);
   await page.locator('[data-action="start"]').click();
   await expect(page.locator('[data-action="hint"]')).toHaveCount(0);
   await expect(page.locator(".tr-title")).toContainText("0 / 3");

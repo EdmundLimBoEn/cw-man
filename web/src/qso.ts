@@ -1,4 +1,4 @@
-import { clock, play, stop } from "./audio"
+import { playbackTime, play, stop } from "./audio"
 import type { Context } from "./context"
 import { ask, type Contact, type Decoded, type Settings } from "./engine"
 import { mountKey } from "./input"
@@ -47,7 +47,7 @@ function playback(root: HTMLElement, text: string, settings: Settings, seed: num
   const marks = ask<number[][]>({ ...settings, op: "timeline", text, seed })
   const duration = (marks.at(-1)?.[1] || 1) / 1000
   seek.max = String(duration)
-  let offset = 0, started = 0, frame = 0
+  let offset = 0, frame = 0
   function position(t: number) {
     offset = Math.min(duration, Math.max(0, t))
     head.style.left = offset / duration * 100 + "%"
@@ -74,7 +74,7 @@ function playback(root: HTMLElement, text: string, settings: Settings, seed: num
     toggle.ariaLabel = "Play"
   }
   function tick() {
-    position(clock() - started)
+    position(playbackTime())
     frame = requestAnimationFrame(tick)
   }
   function start(t: number) {
@@ -85,7 +85,6 @@ function playback(root: HTMLElement, text: string, settings: Settings, seed: num
       position(duration)
       if (loop.ariaPressed === "true") start(0)
     }, t)
-    started = clock() - t
     toggle.innerHTML = icon("pause")
     toggle.ariaLabel = "Pause"
     tick()
@@ -185,10 +184,10 @@ function keyboard(root: HTMLElement, input: HTMLTextAreaElement) {
 const tuning = `<button class="q-tuning" aria-label="Audio settings">
   <span>${icon("speed")}<span></span></span><span>${icon("pitch")}<span></span></span>
 </button>`
-const setup = `<div class="q-setup">
+function setup(presets: Record<string,string>) {return `<div class="q-setup">
   <select aria-label="QSO preset">${Object.entries(presets).map(([id, name]) => `<option value="${id}">${name}</option>`).join("")}</select>
   <select aria-label="Band conditions"><option value="clean">Clean</option><option value="air">On air</option></select>
-</div>`
+</div>`}
 const recovery = `<select class="q-request" aria-label="Ask for a repeat">
   <option value="">Ask for…</option>
   ${Object.entries(requests).map(([id, label]) => `<option value="${id}">${label}</option>`).join("")}
@@ -221,7 +220,8 @@ export function mount(root: HTMLElement, ctx: Context): () => void {
   root.replaceChildren(screen)
   const get = <T extends HTMLElement = HTMLElement>(selector: string) => screen.querySelector<T>(selector)!
   const settings = ctx.settings
-  if (!Object.hasOwn(presets, settings.preset)) settings.preset = "pota"
+  const available = ask<boolean>({op:"canAnswer",progress:ctx.progress}) ? {...presets,answer:"Answer a CQ"} : presets
+  if (!Object.hasOwn(available, settings.preset)) settings.preset = "pota"
   let seed = settings.preset === "pota" ? 0 : newSeed()
   let contact: Contact
   let copy = ""
@@ -311,7 +311,7 @@ export function mount(root: HTMLElement, ctx: Context): () => void {
 
     if (phase === "receive") {
       title("Receiving", sample ? "Copy the POTA activator’s reply" : "Copy what you hear")
-      stage.insertAdjacentHTML("beforeend", `${setup}${player}<div class="q-options">${tuning}${recovery}</div>`)
+      stage.insertAdjacentHTML("beforeend", `${setup(available)}${player}<div class="q-options">${tuning}${recovery}</div>`)
       const [preset, conditions] = screen.querySelectorAll<HTMLSelectElement>(".q-setup select")
       preset.value = settings.preset
       conditions.value = settings.air ? "air" : "clean"
