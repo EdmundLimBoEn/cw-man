@@ -9,7 +9,9 @@ import { load } from "./store";
 const el = (id: string) => document.getElementById(id)!;
 const dialog = el("preferences") as HTMLDialogElement;
 const form = dialog.querySelector("form")!;
-const controls = Array.from(form.querySelectorAll("input,select"));
+const controls = Array.from(
+  form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input,select"),
+);
 const root = el("screen");
 function warning(message: string) {
   el("warning").textContent = message;
@@ -36,6 +38,7 @@ async function start() {
   };
   function navigate(next: "trainer" | "qso" | "settings") {
     if (next === "settings") {
+      (form.elements.namedItem("effective") as HTMLInputElement).max = "45";
       for (const input of controls) {
         const value = ctx.settings[input.name as keyof Settings];
         if (input instanceof HTMLInputElement && input.type === "checkbox")
@@ -70,7 +73,9 @@ async function start() {
           ? input.checked
           : typeof result[key] === "number"
             ? Number(input.value)
-            : input.value.trim().toUpperCase();
+            : key === "call" || key === "name"
+              ? input.value.trim().toUpperCase()
+              : input.value;
       Object.assign(result, { [key]: value });
     }
     return result;
