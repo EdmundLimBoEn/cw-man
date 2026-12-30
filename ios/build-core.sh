@@ -13,7 +13,7 @@ test -f include/CWCore.h && test -f include/module.modulemap || {
 }
 rustup target add "$device" "$sim" "$intel"
 for arch in "$device" "$sim" "$intel"; do
-    nice cargo build --locked --release --lib --target "$arch"
+    nice cargo rustc --locked --release --lib --target "$arch" --crate-type staticlib
 done
 library() { printf '%s/%s/release/libcw_man_core.a' "$CARGO_TARGET_DIR" "$1"; }
 simlib="$CARGO_TARGET_DIR/libcw_man_core.a"

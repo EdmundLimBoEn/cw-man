@@ -6,8 +6,10 @@ async function capture(page: Page, name: string) {
   const size = await page.evaluate(() => ({
     content: document.documentElement.scrollWidth,
     viewport: innerWidth,
+    excessHeight: document.documentElement.scrollHeight - innerHeight,
   }));
   expect(size.content).toBeLessThanOrEqual(size.viewport);
+  expect(size.excessHeight, name).toBeLessThanOrEqual(1);
   if (process.env.CW_REVIEW) {
     await mkdir("docs/review", { recursive: true });
     await page.screenshot({
@@ -115,4 +117,47 @@ test("a single paddle tap yields a timed dit in Playground", async ({
   await page.locator('[data-action="clear"]').click();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator(".tr-decoded")).toContainText("Yours T");
+});
+
+test("wrong keying requests a repeat, then a fully keyed POTA reply completes the contact", async ({
+  page,
+}) => {
+  await page.goto("/#qso");
+  await page
+    .getByLabel("Your copy")
+    .fill("K0EDL DE VK3ALT/P UR 579 579 IN AU-0123 NAME PETE BK");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".q-summary")).toContainText("100%");
+  await page.getByRole("button", { name: "Send your reply" }).click();
+  const time = new Date("2026-03-01T12:00:00Z");
+  await page.clock.install({ time });
+  await page.clock.pauseAt(new Date(+time + 60000));
+  await page.evaluate(() => {
+    Object.defineProperty(AudioContext.prototype, "currentTime", {
+      get: () => performance.now() / 1000,
+    });
+  });
+  async function key(pattern: string) {
+    const events = pattern.split("");
+    for (const symbol of events) {
+      if (symbol === " " || symbol === "/") {
+        await page.clock.runFor(symbol === " " ? 120 : 360);
+      } else {
+        await page.keyboard.down("Space");
+        await page.clock.runFor(symbol === "." ? 60 : 180);
+        await page.keyboard.up("Space");
+        await page.clock.runFor(60);
+      }
+    }
+    await page.clock.runFor(150);
+    await page.locator(".q-work .primary").click();
+  }
+  await key(".");
+  await expect(page.locator(".q-live")).toContainText("AGN?");
+  await key(
+    ".-./- ..-/..- .-./..... ..... ----./..... ..... ----./-. .- -- ./." +
+      " -.. -- ..- -. -../-... -.-",
+  );
+  await expect(page.locator(".q-title")).toContainText("Contact complete");
+  await expect(page.locator(".q-script")).toHaveText("TU 73 E E");
 });

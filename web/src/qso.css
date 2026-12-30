@@ -179,6 +179,8 @@
   .qso .q-title p { margin-top: 6px; font-size: 16px }
   .qso :is(.q-title, .q-player, .q-script, .q-live, .q-instruction, .q-actions, .q-instrument) { max-width: 92% }
   .qso .q-stage .q-player { max-width: 100% }
+  .qso[data-phase=receive] .q-split { padding-block: 5px; gap: 7px }
+  .qso[data-phase=receive] .q-stage { gap: 8px }
   .qso .q-setup { margin-block: -9px -6px; font-size: 14px; column-gap: 10px }
   .qso .q-setup:has(button) select:first-child { width: 8ch }
   .qso .q-ruler { margin-bottom: 8px; height: 54px }
@@ -192,7 +194,7 @@
   .qso .primary { padding-inline: 20px }
   .qso .q-keyboard { display: block; padding: 3px 0 10px }
   .qso .q-keyboard div { display: flex; align-items: center; justify-content: center }
-  .qso .q-keyboard button { height: clamp(44px, 5.8svh, 54px); width: 10%; font-size: 18px }
+  .qso .q-keyboard button { height: clamp(44px, 5.55svh, 54px); width: 10%; font-size: 18px }
   .qso .q-keyboard button:active { background: var(--pad); border-radius: 10px }
   .qso .q-keyboard div:last-child button { width: 15% }
   .qso .q-keyboard div:last-child button:nth-child(3) { width: 47%; height: 42px; background: var(--pad); border-radius: 10px; font-size: 16px }

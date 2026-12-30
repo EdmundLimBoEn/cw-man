@@ -28,7 +28,7 @@ xcodebuild -project CWMan.xcodeproj -scheme CWMan \
   -derivedDataPath DerivedData test
 ```
 
-To run interactively, open the generated project in Xcode, select the CWMan scheme and the same simulator, then Run. For a physical device select a development team and use a unique bundle ID. No distribution signing, App Store icon, or provisioning is included.
+To run interactively, open the generated project in Xcode, select the CWMan scheme and the same simulator, then Run. For a physical device select a development team and use a unique bundle ID. The asset catalog contains a draft icon matching the web mark. Verify the icon before distribution. Signing and provisioning are not included.
 
 Regenerate the framework after changes to the Rust crate or headers. The script builds arm64 for devices and combines arm64 and x86_64 only for the simulator. Inspect the supported platforms with `plutil -p CWCore.xcframework/Info.plist` in the iOS directory. Regenerate the project after changing sources or the project specification. Both generated artifacts are ignored.
 
