@@ -1,0 +1,232 @@
+.qso {
+  width: min(90%, 1380px);
+  margin-inline: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.qso :is(h1, h2, p) { margin: 0 }
+.qso h1 { font-size: clamp(36px, 3.5vw, 56px); font-weight: 550; letter-spacing: -.045em }
+.qso h2 { font-size: 32px; font-weight: 550; letter-spacing: -.03em }
+.qso p { line-height: 1.55; color: var(--muted); text-wrap: balance; overflow-wrap: anywhere }
+.qso .q-title p { font-size: 18px; margin-top: 9px }
+.qso .q-summary { color: var(--accent) }
+.qso .q-split {
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  margin-block: auto;
+  padding-block: 22px;
+}
+.qso :is(.q-stage, .q-work, .q-error) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.qso .q-stage {
+  gap: 32px;
+  min-height: clamp(440px, 56vh, 600px);
+  border-right: 1px solid var(--line);
+  padding: 28px 4vw 28px 0;
+}
+.qso .q-work { gap: 34px; padding-left: 4vw; align-items: start; text-align: left }
+.qso .q-error { margin: auto; gap: 20px }
+.qso :where(.q-controls, .q-actions, .q-shortcuts, .q-options, .q-setup, .q-tuning, .q-tuning > span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.qso :is(.q-setup, .q-options, .q-actions) { flex-wrap: wrap; row-gap: 0 }
+.qso :is(.q-options, .q-setup) { font-size: 15px }
+.qso select {
+  field-sizing: content;
+  background: transparent;
+  color: var(--accent);
+  padding: 0 2px;
+  height: 44px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.qso option { background: var(--pad); color: var(--ink) }
+.qso .q-request { width: 10.5ch; font-size: 15px }
+.qso .q-setup { margin-block: -24px -14px }
+.qso .q-tuning { min-height: 44px; color: var(--muted); font-variant-numeric: tabular-nums }
+.qso .q-tuning > span { gap: 8px }
+.qso .q-tuning svg { width: 19px }
+.qso .q-player { width: 100% }
+.qso .q-ruler { height: 78px; margin: 0 18px 30px; position: relative; font-variant-numeric: tabular-nums }
+.qso .q-ruler span {
+  position: absolute;
+  top: 28%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  color: var(--muted);
+}
+.qso .q-ruler span::before { content: ""; display: block; width: 1px; height: 14px; background: #505361; margin: auto }
+.qso .q-ruler span:not(:empty) { top: 15%; height: 80% }
+.qso .q-ruler span:not(:empty)::before { height: 55%; margin-bottom: 9px; background: var(--muted) }
+.qso .q-ruler i { position: absolute; left: 0; height: 62%; width: 2px; background: var(--accent) }
+.qso .q-ruler i::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top: 8px solid var(--accent);
+}
+.qso .q-ruler input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.qso .q-ruler:focus-within { outline: 1px dotted var(--muted) }
+.qso .q-controls { gap: clamp(12px, 2vw, 36px) }
+.qso .q-controls button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  background: var(--pad);
+}
+.qso :is(.q-controls, .q-keyboard) svg { width: 23px; height: 23px }
+.qso .q-controls button:nth-child(2) { width: 84px; height: 84px; background: var(--accent); color: var(--bg) }
+.qso .q-controls button:nth-child(2) svg { width: 34px; height: 34px }
+.qso .q-controls button[aria-pressed=true] { background: var(--ink); color: var(--bg) }
+.qso .q-work textarea {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--track);
+  resize: none;
+  outline: none;
+  caret-color: var(--accent);
+  font: 500 clamp(22px, 2vw, 32px)/1.7 var(--mono);
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  height: 190px;
+}
+.qso .q-work textarea:focus { border-color: var(--accent) }
+.qso .q-work textarea::placeholder { text-transform: none; color: var(--muted); font-family: Arial, sans-serif; letter-spacing: 0 }
+.qso .q-actions { width: 100%; justify-content: flex-end }
+.qso .q-link { color: var(--accent); min-height: 44px; padding: 0 10px; font-size: 15px }
+.qso .q-link:disabled { color: var(--muted) }
+.qso .primary:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; gap: 9px }
+.qso .primary svg { width: 17px; height: 17px }
+.qso .primary:enabled svg { display: none }
+.qso[data-phase=receive] .primary:disabled { background: none; border: 1px solid var(--track); color: var(--muted) }
+.qso .q-shortcuts { border-top: 1px solid var(--line); min-height: 95px; gap: 4vw; font-size: 15px; color: var(--muted) }
+.qso kbd { font: inherit; color: var(--ink); margin-right: 10px; border: 1px solid var(--track); padding: 5px 10px; background: var(--pad); border-radius: 7px }
+.qso .q-keyboard { display: none }
+
+.qso[data-phase=checked] .q-work { gap: 46px }
+.qso .q-proof { width: 100%; font: 500 min(2.1vw, 32px)/1.45 var(--mono); position: relative }
+.qso .q-measure { position: absolute; width: 1ch }
+.qso .q-proof > div {
+  display: grid;
+  grid-template-columns: auto max-content;
+  align-items: baseline;
+  gap: 12px 24px;
+  white-space: pre;
+  text-align: left;
+  width: max-content;
+}
+.qso .q-proof small { font: 500 14px system-ui, sans-serif; color: var(--muted) }
+.qso .q-proof small:not(:first-child):nth-child(4n+1) { margin-top: 17px }
+.qso .q-proof div:nth-child(4n+2) { color: var(--muted) }
+.qso .q-proof :is(del, ins) { display: inline-block; text-align: center; font-weight: 700; width: 1ch }
+.qso .q-proof del { color: var(--ink); background: #505365; text-decoration: line-through 2px }
+.qso .q-proof ins, .qso .q-script b {
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+  box-shadow: 0 2px var(--bg), 0 5px var(--accent);
+}
+.qso[data-phase=send] .q-work { gap: 22px }
+.qso .q-instrument { width: 100% }
+.qso .q-hint { color: var(--accent); font: 500 22px var(--mono); white-space: pre; margin-top: 12px }
+.qso .q-script { font: 500 clamp(28px, 3.1vw, 50px)/1.65 var(--mono); overflow-wrap: anywhere; text-wrap: balance }
+.qso .q-script span { color: var(--muted) }
+.qso .q-instruction { font-size: 18px; color: var(--ink) }
+.qso .q-live { min-height: 56px; width: 100%; overflow-wrap: anywhere; color: var(--accent) }
+.qso .q-live div { font: 500 21px/1.45 var(--mono); white-space: pre; overflow-x: auto; scrollbar-width: thin }
+.qso .q-auto { margin-right: auto; padding-left: 0 }
+
+@media (min-width: 761px) and (max-width: 1040px) {
+  .qso .q-stage { padding-right: 2vw }
+  .qso .q-work { padding-left: 2vw }
+  .qso .q-controls button { width: 44px; height: 44px }
+  .qso .q-controls button:nth-child(2) { width: 64px; height: 64px }
+  .qso .q-proof > div { column-gap: 12px }
+  .qso .q-tuning { font-size: 14px }
+  .qso .q-tuning svg { display: none }
+  .qso .q-actions { gap: 8px }
+}
+
+@media (max-width: 760px) {
+  .qso { width: 100% }
+  .qso .q-split {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    flex: auto;
+    gap: 16px;
+    padding: 14px 0;
+  }
+  .qso .q-stage, .qso .q-work { gap: 10px; width: 92%; min-height: 0; border: none; padding: 0; align-items: center; text-align: center }
+  .qso h1 { font-size: 34px }
+  .qso :is(.q-shortcuts, h2) { display: none }
+  .qso .q-title p { margin-top: 6px; font-size: 16px }
+  .qso :is(.q-title, .q-player, .q-script, .q-live, .q-instruction, .q-actions, .q-instrument) { max-width: 92% }
+  .qso .q-stage .q-player { max-width: 100% }
+  .qso .q-setup { margin-block: -9px -6px; font-size: 14px; column-gap: 10px }
+  .qso .q-setup:has(button) select:first-child { width: 8ch }
+  .qso .q-ruler { margin-bottom: 8px; height: 54px }
+  .qso .q-ruler span { font-size: 12px }
+  .qso .q-controls { gap: 24px }
+  .qso .q-controls button { width: 48px; height: 48px }
+  .qso .q-controls button:nth-child(2) { width: 62px; height: 62px }
+  .qso :is(.q-tuning, .q-options, .q-request) { gap: 12px; font-size: 14px }
+  .qso .q-work textarea { height: 91px; padding: 4px 2px; font-size: 18px; line-height: 1.45 }
+  .qso .q-actions { justify-content: center; gap: 10px; max-width: 100% }
+  .qso .primary { padding-inline: 20px }
+  .qso .q-keyboard { display: block; padding: 3px 0 10px }
+  .qso .q-keyboard div { display: flex; align-items: center; justify-content: center }
+  .qso .q-keyboard button { height: clamp(44px, 5.8svh, 54px); width: 10%; font-size: 18px }
+  .qso .q-keyboard button:active { background: var(--pad); border-radius: 10px }
+  .qso .q-keyboard div:last-child button { width: 15% }
+  .qso .q-keyboard div:last-child button:nth-child(3) { width: 47%; height: 42px; background: var(--pad); border-radius: 10px; font-size: 16px }
+  .qso[data-phase=checked] :is(.q-stage, .q-work), .qso[data-phase=send] :is(.q-stage, .q-work) { display: contents }
+  .qso[data-phase=checked] .q-player { order: 1 }
+  .qso .q-proof { width: 94%; font-size: min(4.8vw, 20px); line-height: 1.25 }
+  .qso .q-proof > div { margin: auto; column-gap: 15px }
+  .qso .q-proof small { font-size: 13px }
+  .qso .q-actions { order: 5 }
+  .qso .q-script { font-size: clamp(20px, 6vw, 28px); max-width: min(92%, 21ch); text-align: center }
+  .qso .q-instrument { order: 1 }
+  .qso .q-instruction { order: 2; font-size: 16px }
+  .qso .q-live { order: 3 }
+  .qso .q-tuning { order: 4 }
+  .qso .q-auto { margin: 0; padding: 0 }
+  .qso .q-options .q-tuning { order: initial }
+  .qso[data-phase=done] .q-stage { gap: 28px }
+}
+@media (max-width: 420px) {
+  .qso .q-tuning svg { display: none }
+  .qso .q-link { padding-inline: 4px; font-size: 14px }
+  .qso .primary { padding-inline: 14px }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .qso[data-phase=receive] :is(.q-split, .q-stage, .q-work) { gap: 4px }
+  .qso[data-phase=receive] .q-split { padding-block: 3px }
+  .qso[data-phase=receive] h1 { font-size: 28px }
+  .qso[data-phase=receive] .q-title p { display: none }
+  .qso .q-work textarea { height: 60px }
+  .qso .q-ruler { height: 46px; margin-bottom: 3px }
+  .qso .q-controls button:nth-child(2) { width: 54px; height: 54px }
+  .qso .q-keyboard { padding-bottom: 2px }
+  .qso .q-proof > div { row-gap: 9px }
+  .qso[data-phase=send] .q-split { gap: 8px; padding-block: 6px }
+  .qso[data-phase=send] .q-instruction { font-size: 14px }
+  .qso[data-phase=send] h1 { font-size: 29px }
+}
