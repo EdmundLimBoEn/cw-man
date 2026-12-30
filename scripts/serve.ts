@@ -1,5 +1,5 @@
 import { readdirSync } from "node:fs";
-const assets = new Set(readdirSync("dist"));
+const assets = new Set(readdirSync("dist", { recursive: true }));
 const server = Bun.serve({
   hostname: "127.0.0.1",
   port: Number(process.env.PORT ?? 4173),

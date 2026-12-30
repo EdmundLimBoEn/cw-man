@@ -4,6 +4,8 @@ import { play, stop, sidetone } from "./audio";
 import { connect } from "./input";
 import { mount as trainer } from "./trainer";
 import { mount as qso } from "./qso";
+import { mount as mountListener } from "./listener";
+declare const CW_VAIL: boolean;
 import { load } from "./store";
 
 const el = (id: string) => document.getElementById(id)!;
@@ -28,6 +30,7 @@ async function start() {
     ),
   ]);
   let destroy = () => {};
+  let closeListener: (() => void) | undefined;
   let page: "trainer" | "qso" = location.hash === "#qso" ? "qso" : "trainer";
   const ctx: Context = {
     ...store.data,
@@ -47,6 +50,7 @@ async function start() {
       }
       updateRanges();
       el("invalid").textContent = "";
+      if (CW_VAIL) closeListener = mountListener(el("listener"));
       dialog.showModal();
       dialog.scrollTop = 0;
       return;
@@ -108,7 +112,11 @@ async function start() {
   el("listen").onclick = () =>
     play("CQ DE " + settings().call, settings(), 23, () => {});
   el("cancel").onclick = () => dialog.close();
-  dialog.onclose = () => stop();
+  dialog.onclose = () => {
+    stop();
+    closeListener?.();
+    el("listener").replaceChildren();
+  };
   for (const button of form.querySelectorAll<HTMLButtonElement>(
     "[data-device]",
   )) {
@@ -137,8 +145,7 @@ async function start() {
   };
   el("trainer").onclick = () => navigate("trainer");
   el("qso").onclick = () => navigate("qso");
-  el("settings").onclick = el("mobile-settings").onclick = () =>
-    navigate("settings");
+  el("settings").onclick = () => navigate("settings");
   window.addEventListener("hashchange", () =>
     navigate(location.hash === "#qso" ? "qso" : "trainer"),
   );

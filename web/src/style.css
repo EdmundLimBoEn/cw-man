@@ -241,7 +241,17 @@ select {
 }
 @media (max-width: 760px) {
   #mast {
-    display: none;
+    height: 56px;
+    padding: 0 14px 0 21px;
+    font-size: 15px;
+    border: 0;
+    gap: 10px;
+  }
+  #mast .wordmark svg {
+    width: 34px;
+  }
+  .wordmark {
+    gap: 8px;
   }
   #pages {
     position: static;
@@ -253,7 +263,7 @@ select {
     height: 72px;
   }
   #pages button {
-    width: 33%;
+    width: 45%;
     flex-direction: column;
     gap: 4px;
     font-size: 12px;
@@ -273,8 +283,11 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
-@media (min-width: 761px) {
-  #pages #mobile-settings {
-    display: none;
+@media (min-width: 1041px) and (min-height: 800px) {
+  #mast {
+    height: 104px;
+  }
+  #pages {
+    top: calc(26px + env(safe-area-inset-top));
   }
 }

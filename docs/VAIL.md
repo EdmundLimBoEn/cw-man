@@ -33,18 +33,9 @@ The tests cover isolated streams, silence, live updates and a 600 Hz, 20 WPM mes
 
 ## Opt in on the web
 
-1. Build the site as usual. After any output cleanup, copy the contents of `cw-man-vail/target/web/` to `vail/` next to the served index page. For an output directory named dist, run `mkdir -p dist/vail && cp cw-man-vail/target/web/* dist/vail/` from the repository root. Serve the worklet as JavaScript and the WASM as application/wasm.
-2. In the enabled settings build, give the listener its own empty element. Import `mount` from `./listener` and call the returned function before replacing settings or closing the modal.
+After building and testing the adapter above, return to the repository root and run `CW_VAIL=1 bun run build`. This includes the listener in Settings and puts its assets, licence and notices in the offline cache. The default build excludes the listener.
 
-```ts
-import {mount as mountListener} from "./listener"
-
-const disposeListener = mountListener(listenerRoot)
-// In settings teardown
-disposeListener()
-```
-
-3. Use HTTPS or localhost. The page must allow same-origin worklet scripts, WASM compilation, blob media and microphone access if wanted. No microphone prompt occurs until **Use microphone**. **Open audio file** streams a browser-supported format from a local blob URL. Output is silent to avoid feedback. Stop releases the input and requests final text. Teardown cancels immediately, including a pending permission request whose stream may arrive later.
+Use HTTPS or localhost. The page must allow same-origin worklet scripts, WASM compilation, blob media and microphone access if wanted. No microphone prompt occurs until **Use microphone**. **Open audio file** streams a browser-supported format from a local blob URL. Output is silent to avoid feedback. Stop releases the input and requests final text. Teardown cancels immediately, including a pending permission request whose stream may arrive later.
 
 The Web Audio graph low-pass filters before the mono worklet converts to 8 kHz. Each 85-sample frame spans 10.625 ms. The worklet reads the latest station about ten times a second. It pads the last frame and the adapter supplies six frames of front-end delay before API_Flush. Very short, noisy or overlapping signals can yield partial copy or a different station. For a smoke test, open a clean 600 Hz Morse WAV, check the last letter at EOF, then listen to a nearby keyer, press Stop and verify the browser releases the microphone. Also close settings during capture.
 
