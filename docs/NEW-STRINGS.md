@@ -16,7 +16,7 @@ Draft English copy for Edmund. Braces indicate variable values. The shared engin
 - CW MAN couldn’t start. Reconnect and reload this page.
 - Unknown practice request. · Could not read practice data.
 - Default practice identity K0EDL / EDMUND. Sample audio CQ DE {call}.
-- Answer a CQ · CQ CQ DE {partner} {partner} K · {partner} DE {call} K · {call} DE {partner} R TU 73 <SK>
+- Answer a CQ · CQ CQ DE {partner} {partner} K · {partner} DE {call} K · {call} DE {partner} R TU 73 `<SK>`
 
 ## Web trainer copy
 

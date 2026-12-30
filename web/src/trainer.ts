@@ -67,7 +67,7 @@ const player = `<div class="tr-player">
   </div></div>`
 
 function ruler(width: number, duration: number) {
-  const step = duration < 1 ? .2 : duration < 5 ? 1 : duration < 20 ? 5 : Math.ceil(duration / Math.max(2, Math.floor(width / 46)) / 10) * 10
+  const step = duration < .1 ? .02 : duration < .3 ? .05 : duration < 1 ? .2 : duration < 5 ? 1 : duration < 20 ? 5 : Math.ceil(duration / Math.max(2, Math.floor(width / 46)) / 10) * 10
   const subdivisions = matchMedia("(max-width:760px)").matches ? 5 : 10
   let lines = ""
   for (let i = 0; i * step / subdivisions <= duration + .00001; i++) {
@@ -75,7 +75,7 @@ function ruler(width: number, duration: number) {
     const x = time / duration * 1000
     const major = i % subdivisions === 0
     lines += `<path stroke="${major ? "#a1a4b5" : "#505361"}" vector-effect="non-scaling-stroke" d="M${x} ${major ? 12 : 22}V${major ? 46 : 36}"/>`
-    if (major) lines += `<text x="${x}" y="68" text-anchor="middle" fill="currentColor" transform="translate(${x} 0) scale(${1000 / width} 1) translate(${-x} 0)">${time.toFixed(step < 1 ? 1 : 0)}s</text>`
+    if (major) lines += `<text x="${x}" y="68" text-anchor="middle" fill="currentColor" transform="translate(${x} 0) scale(${1000 / width} 1) translate(${-x} 0)">${time.toFixed(step < .1 ? 2 : step < 1 ? 1 : 0)}s</text>`
   }
   return `${lines}<g fill="var(--accent)"><path d="M-10 1H10L0 10Z"/><path stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" d="M0 6V49"/></g>`
 }

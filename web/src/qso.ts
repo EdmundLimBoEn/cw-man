@@ -222,7 +222,7 @@ export function mount(root: HTMLElement, ctx: Context): () => void {
   const settings = ctx.settings
   const available = ask<boolean>({op:"canAnswer",progress:ctx.progress}) ? {...presets,answer:"Answer a CQ"} : presets
   if (!Object.hasOwn(available, settings.preset)) settings.preset = "pota"
-  let seed = settings.preset === "pota" ? 0 : newSeed()
+  let seed = !settings.air && settings.preset === "pota" ? 0 : newSeed()
   let contact: Contact
   let copy = ""
   let audio: ReturnType<typeof playback> | undefined
@@ -284,7 +284,7 @@ export function mount(root: HTMLElement, ctx: Context): () => void {
   function render() {
     reset()
     const { phase, rx, tx, partner, accuracy, feedback, wpm } = contact
-    const sample = seed === 0 && settings.preset === "pota" && partner === "VK3ALT/P" &&
+    const sample = !settings.air && seed === 0 && settings.preset === "pota" && partner === "VK3ALT/P" &&
       rx === `${settings.call} DE VK3ALT/P UR 579 579 IN AU-0123 NAME PETE BK`
     const speed = { ...settings, wpm, effective: Math.min(wpm, settings.effective),
       band: settings.preset === "sg20" ? 20 : settings.band }
@@ -323,7 +323,8 @@ export function mount(root: HTMLElement, ctx: Context): () => void {
       conditions.onchange = () => {
         settings.air = conditions.value === "air"
         ctx.save()
-        render()
+        if (settings.air && seed === 0) next()
+        else render()
       }
       work.innerHTML = `<h2>Your copy</h2>
         <textarea aria-label="Your copy" spellcheck="false" maxlength="512" autocapitalize="characters"
@@ -397,6 +398,7 @@ export function mount(root: HTMLElement, ctx: Context): () => void {
       const submit = get<HTMLButtonElement>(".primary")
       const clear = get<HTMLButtonElement>(".q-clear")
       const auto = get<HTMLButtonElement>(".q-auto")
+      auto.hidden = settings.air
       function update(decoded?: Decoded) {
         const text = decoded?.text ?? ""
         highlight(get(".q-script"), get(".q-hint"), tx, text)

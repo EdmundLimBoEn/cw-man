@@ -161,3 +161,31 @@ test("wrong keying requests a repeat, then a fully keyed POTA reply completes th
   await expect(page.locator(".q-title")).toContainText("Contact complete");
   await expect(page.locator(".q-script")).toHaveText("TU 73 E E");
 });
+
+test("on-air practice uses the audio worker, checks typed copy and requires keying", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      const data = this.buffer!.getChannelData(0);
+      document.documentElement.dataset.air = String(
+        data.some((x) => Math.abs(x) > 0.05),
+      );
+      start.apply(this, args);
+    };
+  });
+  await page.goto("/#qso");
+  await page.getByLabel("Band conditions").selectOption("air");
+  await expect(page.getByText("Use example")).toHaveCount(0);
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-air", "true", {
+    timeout: 15000,
+  });
+  await page.getByLabel("Your copy").fill("WRONG");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".q-summary")).toContainText("Review");
+  await page.getByRole("button", { name: "Send your reply" }).click();
+  await expect(page.getByText("Send automatically")).toBeHidden();
+  await expect(page.locator(".q-work .primary")).toBeDisabled();
+});
