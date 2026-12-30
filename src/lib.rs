@@ -19,6 +19,7 @@ pub fn request(r: &Value) -> Value {
             r["seed"].as_u64().unwrap_or_default() as u32
         )),
         "curriculum" | "train" => trainer::request(r),
+        "canAnswer" => json!(trainer::can_answer(&r["progress"])),
         "qso" => qso::request(r),
         "decodeKey" | "paddle" => keyer::request(r),
         "timeline" => dsp::request(r),

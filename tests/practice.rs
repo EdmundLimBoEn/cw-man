@@ -225,3 +225,49 @@ fn contact_grades_copy_then_validates_decoded_reply() {
     assert!(reply["phase"] == "receive" || reply["phase"] == "done");
     assert_eq!(reply["partner"], start["partner"]);
 }
+
+#[test]
+fn passing_the_call_drill_unlocks_a_checked_cq_and_answer() {
+    let levels = ask(json!({"op":"curriculum","koch":false}));
+    let index = levels
+        .as_array()
+        .unwrap()
+        .iter()
+        .position(|l| l["kind"] == "callsigns")
+        .unwrap();
+    let mut input = drill(false, "receive", index);
+    let mut turn = ask(input.clone());
+    assert_eq!(
+        ask(json!({"op":"canAnswer","progress":turn["progress"]})),
+        false
+    );
+    for _ in 0..24 {
+        input["answer"] = turn["target"].clone();
+        input["session"] = turn["session"].clone();
+        input["progress"] = turn["progress"].clone();
+        turn = ask(input.clone());
+        if turn["complete"] == true {
+            break;
+        }
+    }
+    assert_eq!(
+        ask(json!({"op":"canAnswer","progress":turn["progress"]})),
+        true
+    );
+    let mut q = json!({"op":"qso","action":"start","call":"K0EDL","name":"EDMUND","seed":0,"preset":"answer","wpm":20,"text":""});
+    let cq = ask(q.clone());
+    assert_eq!(cq["rx"], "CQ CQ DE N7JMQ N7JMQ K");
+    q["state"] = cq["state"].clone();
+    q["action"] = json!("check");
+    q["text"] = cq["rx"].clone();
+    let copy = ask(q.clone());
+    assert_eq!(copy["accuracy"], 100);
+    q["state"] = copy["state"].clone();
+    q["action"] = json!("send");
+    q["text"] = json!("");
+    let prompt = ask(q.clone());
+    assert_eq!(prompt["tx"], "N7JMQ DE K0EDL K");
+    q["state"] = prompt["state"].clone();
+    q["text"] = json!("N7JMQ DE K0EDL K");
+    assert_eq!(ask(q)["phase"], "done");
+}

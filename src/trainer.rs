@@ -526,6 +526,21 @@ fn train(mut r: Train) -> Result<Value, &'static str> {
     }))
 }
 
+pub fn can_answer(progress: &Value) -> bool {
+    let Ok(progress) = Progress::deserialize(progress) else {
+        return false;
+    };
+    progress
+        .receive
+        .passed
+        .union(&progress.send.passed)
+        .any(|&(koch, level)| {
+            curriculum(koch)
+                .get(level)
+                .is_some_and(|l| l.kind == "callsigns")
+        })
+}
+
 pub fn request(r: &Value) -> Value {
     match r["op"].as_str() {
         Some("curriculum") => json!(curriculum(r["koch"].as_bool().unwrap_or(false))),

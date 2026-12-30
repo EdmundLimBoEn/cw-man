@@ -5,6 +5,7 @@ use serde_json::{json, Value};
 #[derive(Clone, Copy, Deserialize, Serialize, PartialEq)]
 #[serde(rename_all = "lowercase")]
 enum Preset {
+    Answer,
     Ragchew,
     Pota,
     Sota,
@@ -117,6 +118,10 @@ impl State {
         let mut turns = Vec::new();
         let mut exchange = |rx: String, tx: String| turns.push((rx, tx));
         let closing = match self.preset {
+            Answer => {
+                exchange(format!("CQ CQ DE {p} {p} K"), format!("{p} DE {me} K"));
+                format!("{me} DE {p} R TU 73 <SK>")
+            }
             Pota => {
                 if style != 0 {
                     exchange(format!("CQ POTA CQ POTA DE {p} {p} K"), me.clone());
@@ -281,7 +286,7 @@ impl State {
                 ("N5QTR", "LEE", "TX"),
                 ("W8JMH", "JIM", "OH"),
             ],
-            Ragchew | Contest => [
+            Ragchew | Contest | Answer => [
                 ("N7JMQ", "BOB", "BOISE"),
                 ("DL3JMK", "EVA", "BERLIN"),
                 ("G4KMT", "TOM", "YORK"),
