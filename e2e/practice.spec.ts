@@ -110,9 +110,9 @@ test("a single paddle tap yields a timed dit in Playground", async ({
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.locator('[data-action="playground"]').click();
   await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(".tr-decoded div").first()).toHaveText("E");
+  await expect(page.locator(".tr-decoded")).toContainText("Yours E");
   await expect(page.locator(".tr-decoded")).toContainText("20.0 WPM");
   await page.locator('[data-action="clear"]').click();
   await page.keyboard.press("ArrowRight");
-  await expect(page.locator(".tr-decoded div").first()).toHaveText("T");
+  await expect(page.locator(".tr-decoded")).toContainText("Yours T");
 });

@@ -41,8 +41,7 @@ bun run review
 On Linux, measure keying edges and spectrum independently of the scheduling code. Use Python 3 and a native release build.
 
 ```sh
-nice cargo build --locked --release
-python3 scripts/measure.py target/release/libcw_man_core.so target/listening
+nice scripts/native-smoke.sh
 ```
 
 This writes 16-bit mono WAVs to `target/listening`. Listen to the clean and impaired versions at a comfortable volume. Check the envelope, space between characters, intelligibility under fades, and transitions into and out of noise.
@@ -59,3 +58,11 @@ This writes 16-bit mono WAVs to `target/listening`. Listen to the clean and impa
 Cloudflare Pages takes the static `dist/` output. Builds and tests do not deploy. Publication goes through Edmund’s deploy bot after his approval. See the release checklist for the iOS distribution review.
 
 CW MAN is licensed under [GPL-3.0-only](LICENSE). Preserve upstream notices for any third-party components. Distribute corresponding source alongside builds.
+
+## Reference
+
+- [Callsign coverage and Morse conventions](docs/CALLSIGNS.md)
+- [Keying, MIDI notes and USB protocols](docs/INPUT.md)
+- [Receiver, filter and timing details](docs/DSP.md)
+- [Optional Vail microphone and audio file decoder](docs/VAIL.md)
+- [SwiftUI project generation and simulator checks](ios/README.md)
