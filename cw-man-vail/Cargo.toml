@@ -1,0 +1,16 @@
+[package]
+name = "cw-man-vail"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[build-dependencies]
+cc = "1"
+
+[profile.release]
+panic = "abort"
+strip = true
