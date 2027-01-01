@@ -1,0 +1,4 @@
+module CWCore {
+  header "CWCore.h"
+  export *
+}

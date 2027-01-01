@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101116" />
+    <title>CW MAN</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <header id="mast">
+      <span class="wordmark"
+        ><svg viewBox="0 0 42 20">
+          <path
+            d="M2 5h12m7 0h.1M28 5h12M2 15h.1M9 15h12m7 0h.1M35 15h5"
+          /></svg
+        >CW MAN</span
+      >
+      <span id="station"></span>
+      <button id="settings" aria-label="Settings" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"
+          />
+        </svg>
+      </button>
+    </header>
+    <p id="warning" role="status" hidden></p>
+    <main id="screen">
+      <noscript>Enable JavaScript to practise Morse.</noscript>
+    </main>
+    <nav id="pages" aria-label="Practice">
+      <button id="trainer">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M3 14v-3a9 9 0 0 1 18 0v3M3 13q0-2 2-2h2v9H5q-2 0-2-2ZM21 13q0-2-2-2h-2v9h2q2 0 2-2Z"
+          /></svg
+        >Trainer
+      </button>
+      <button id="qso">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M12 21v-9m-2 9 2-7 2 7M8 7a5 5 0 0 0 0 7m8-7a5 5 0 0 1 0 7M5 4a9 9 0 0 0 0 13M19 4a9 9 0 0 1 0 13M11 10.5a1 1 0 1 0 2 0 1 1 0 1 0-2 0"
+          /></svg
+        >On air
+      </button>
+    </nav>
+    <dialog id="preferences" aria-labelledby="settings-heading">
+      <form>
+        <div class="prefBar">
+          <button type="button" id="cancel">Cancel</button>
+          <h2 id="settings-heading">Settings</h2>
+          <button type="submit">Save</button>
+        </div>
+        <section>
+          <h3>Practice station</h3>
+          <label
+            >Callsign<input
+              name="call"
+              maxlength="16"
+              required
+              autocapitalize="characters"
+              spellcheck="false"
+          /></label>
+          <label
+            >Operator<input
+              name="name"
+              maxlength="15"
+              required
+              pattern="[a-zA-Z]{1,15}"
+              title="Use letters A to Z"
+              spellcheck="false"
+          /></label>
+          <p id="invalid" role="alert"></p>
+          <label>Koch order<input name="koch" type="checkbox" /></label>
+          <label>Shuffle keys<input name="shuffle" type="checkbox" /></label>
+        </section>
+        <section>
+          <h3>Sound and timing</h3>
+          <label
+            >Character speed <output></output
+            ><input type="range" name="wpm" min="5" max="45" data-unit="WPM"
+          /></label>
+          <label
+            >Effective speed <output></output
+            ><input
+              type="range"
+              name="effective"
+              min="5"
+              max="45"
+              data-unit="WPM"
+          /></label>
+          <label
+            >Pitch <output></output
+            ><input
+              type="range"
+              name="pitch"
+              min="400"
+              max="1000"
+              step="25"
+              data-unit="Hz"
+          /></label>
+          <label
+            >Extra word space <output></output
+            ><input
+              type="range"
+              name="spacing"
+              min="0"
+              max="14"
+              data-unit="dits"
+          /></label>
+          <button type="button" id="listen">Play a sample</button>
+          <label
+            >Receiver filter<select name="filter">
+              <option value="250">250 Hz</option>
+              <option value="500">500 Hz</option>
+            </select></label
+          >
+          <label
+            >Band<select name="band">
+              <option value="80">80 m</option>
+              <option value="40">40 m</option>
+              <option value="20">20 m</option>
+              <option value="10">10 m</option>
+            </select></label
+          >
+          <label
+            >On-air difficulty<select name="difficulty">
+              <option value="1">Light</option>
+              <option value="2">Busy</option>
+              <option value="3">Pileup</option>
+            </select></label
+          >
+        </section>
+        <section>
+          <h3>Sending</h3>
+          <label
+            >Key<select name="mode">
+              <option value="straight">Straight</option>
+              <option value="A">Iambic A</option>
+              <option value="B">Iambic B</option>
+            </select></label
+          >
+          <label
+            >Timing tolerance<select name="tolerance">
+              <option value="1.2">Relaxed · 120%</option>
+              <option value="0.5">Standard · 50%</option>
+              <option value="0.2">Strict · 20%</option>
+            </select></label
+          >
+          <p>
+            Use Space for a straight key or left and right arrows for paddles.
+            Keyboard adapters work without pairing here.
+          </p>
+          <div class="devices">
+            <button type="button" data-device="midi">MIDI</button
+            ><button type="button" data-device="hid">USB HID</button
+            ><button type="button" data-device="serial">Serial</button>
+          </div>
+          <p id="deviceStatus" role="status"></p>
+        </section>
+        <div id="listener"></div>
+        <section>
+          <h3>Local data</h3>
+          <button type="button" id="export">Export progress</button>
+          <p>Saving settings restarts the current exercise.</p>
+          <a href="https://github.com/EdmundLimBoEn/cw-man"
+            >Source code · GPL-3.0</a
+          >
+        </section>
+      </form>
+    </dialog>
+  </body>
+</html>

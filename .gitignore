@@ -1,0 +1,10 @@
+/target/
+/dist/
+node_modules/
+*.xcframework/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+/test-results/
+/playwright-report/

@@ -1,0 +1,19 @@
+{
+  "name": "cw-man",
+  "version": "0.1.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "cargo build --release --locked --target wasm32-unknown-unknown && bun scripts/build.ts",
+    "start": "bun scripts/serve.ts",
+    "e2e": "playwright test",
+    "review": "CW_REVIEW=1 playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
