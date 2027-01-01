@@ -33,7 +33,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: systems.edmundlim.cwman.tests
-        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../include"
     dependencies:
       - target: CWMan
 schemes:
